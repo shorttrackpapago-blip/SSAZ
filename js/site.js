@@ -604,9 +604,11 @@
 
       // sit just right of the page title; if a floating cutout is in the way, sit after the tagline instead
       var place = function () {
-        var B = banner.getBoundingClientRect(), W = bag.offsetWidth || 58, H = bag.offsetHeight || 73, PAD = 12;
+        var B = banner.getBoundingClientRect(), W = bag.offsetWidth || 58, H = bag.offsetHeight || 73, PAD = 8;
         var rects = function (el) { if (!el) return []; var r = document.createRange(); r.selectNodeContents(el); return [].slice.call(r.getClientRects()); };
-        var titleR = rects(banner.querySelector("h1")), kickR = rects(banner.querySelector(".kicker"));
+        // the title's line boxes carry a lot of leading above and below the letters; trim it so the bag can sit closer
+        var titleR = rects(banner.querySelector("h1")).map(function (q) { var t = q.height * 0.15; return { left: q.left, right: q.right, top: q.top + t, bottom: q.bottom - t, width: q.width, height: q.height - 2 * t }; }),
+            kickR = rects(banner.querySelector(".kicker"));
         // things the bag must not cover: floating cutouts, the title, the tagline
         var blockers = [].slice.call(document.querySelectorAll(".floater, .roamer, .tv")).map(function (n) { return n.getBoundingClientRect(); }).concat(titleR, kickR);
         var free = function (x, y) {
@@ -623,11 +625,15 @@
           }
           return null;
         };
-        var pick = beside(titleR) || beside(kickR);
-        if (!pick && !banner.classList.contains("bag-shelf")) { banner.classList.add("bag-shelf"); return place(); }   // grow a strip under the tagline
-        for (var y = B.bottom - H - 6; !pick && y >= B.top + 4; y -= 8)
-          for (var x = B.left + 16; !pick && x + W <= B.right - 6; x += 12)
-            if (free(x, y)) pick = { x: x, y: y };
+        var scan = function () {   // any free spot in the banner, bottom rows first
+          for (var y = B.bottom - H - 6; y >= B.top + 4; y -= 6)
+            for (var x = B.left + 16; x + W <= B.right - 6; x += 8)
+              if (free(x, y)) return { x: x, y: y };
+          return null;
+        };
+        var pick = beside(titleR) || beside(kickR) || scan();
+        if (!pick && !banner.classList.contains("bag-shelf")) { banner.classList.add("bag-shelf"); return place(); }   // last resort: grow a strip under the tagline
+        if (!pick) pick = scan();
         bag.hidden = !pick;
         if (pick) { bag.style.left = (pick.x - B.left) + "px"; bag.style.top = (pick.y - B.top) + "px"; }
       };

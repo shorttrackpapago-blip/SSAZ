@@ -101,8 +101,9 @@
     .chunky li:nth-child(even) a small { color: var(--navy); }
   }
   /* ---------- the busted 90s TV in the header ---------- */
-  .banner.has-tv { padding-right: 290px; min-height: 236px; }
-  .tv { position: absolute; z-index: 2; right: 26px; top: 14px; width: 236px; transform: rotate(3deg); filter: drop-shadow(6px 6px 0 var(--navy)); }
+  /* the title keeps its two lines; the TV fits in the strip to the right of it, the bag tucks in between */
+  .banner.has-tv .shroom-bag { width: 60px; }
+  .tv { position: absolute; z-index: 2; right: 12px; top: 50%; width: 160px; transform: translateY(-50%) rotate(3deg); filter: drop-shadow(6px 6px 0 var(--navy)); }
   .tv-ant { display: block; width: 46%; height: auto; margin: 0 auto -6px; overflow: visible; }
   .tv-body {
     position: relative; display: grid; grid-template-columns: 1fr 44px; gap: 8px; padding: 12px 10px 14px 12px;
@@ -128,23 +129,36 @@
   .tv-led { width: 7px; height: 7px; border-radius: 50%; background: #ff3b3b; box-shadow: 0 0 6px #ff3b3b; animation: tv-flicker 2.4s steps(1) infinite; }
   .tv-feet { display: flex; justify-content: space-between; padding: 0 22px; }
   .tv-feet i { width: 26px; height: 7px; background: #111; border-radius: 0 0 5px 5px; }
-  /* the parked Scandinavian Jesus sign (narrow screens) moves out from behind the TV: it leans under it */
-  .catalog:has(.roamer.parked) .banner.has-tv { padding-right: 290px; min-height: 400px; }
-  .camp-tv .roamer.parked { right: 60px; top: 360px; width: 118px; }
+  /* narrow screens: the parked Scandinavian Jesus sign stands in front of the TV's bottom-right corner */
+  .banner.has-tv > .roamer.parked { width: 76px; right: 6px; top: auto; bottom: 4px; z-index: 3; }
+  .catalog:has(.roamer.parked) .banner.has-tv { padding-right: 20px; }
   @keyframes tv-flicker { 0%, 100% { opacity: 1; } 47% { opacity: .82; } 48% { opacity: 1; } 91% { opacity: .9; } }
   @media (prefers-reduced-motion: reduce) { .tv-screen .glass, .tv-led { animation: none; } }
-  @media (max-width: 1100px) { .banner.has-tv, .catalog:has(.roamer.parked) .banner.has-tv { padding-right: 230px; } .tv { width: 190px; right: 16px; } .camp-tv .roamer.parked { top: 330px; right: 40px; } }
+  @media (max-width: 1100px) { .tv { width: 160px; right: 12px; } }
   @media (max-width: 768px) {
-    .banner.has-tv { padding-right: 128px; min-height: 150px; }
-    .tv { width: 118px; right: 8px; top: 10px; }
-    .tv-body { grid-template-columns: 1fr 22px; gap: 4px; padding: 6px 5px 9px 6px; border-radius: 10px; }
+    .banner.has-tv .shroom-bag { width: 48px; }
+    .tv { width: 88px; right: 8px; }
+    .tv-body { grid-template-columns: 1fr 16px; gap: 3px; padding: 5px 4px 8px 5px; border-radius: 9px; }
     .tv-body::after { display: none; }
-    .tv-knob { width: 15px; height: 15px; } .tv-knob.k2 { width: 12px; height: 12px; }
-    .tv-grille { width: 17px; min-height: 18px; }
-    .tv-screen { border-width: 2px; }
-    .tv-feet { padding: 0 12px; } .tv-feet i { width: 14px; height: 4px; }
-    .catalog:has(.roamer.parked) .banner.has-tv { padding-right: 128px; min-height: 250px; }
-    .camp-tv .roamer.parked { right: 22px; top: 238px; width: 78px; }
+    .tv-knob { width: 12px; height: 12px; } .tv-knob.k2 { width: 9px; height: 9px; }
+    .tv-grille { width: 13px; min-height: 12px; }
+    .tv-led { width: 5px; height: 5px; }
+    .tv-screen { border-width: 2px; border-radius: 10px / 8px; }
+    .tv-feet { padding: 0 10px; } .tv-feet i { width: 12px; height: 4px; }
+    .banner.has-tv > .roamer.parked { width: 50px; right: 2px; bottom: 2px; }
+  }
+  @media (max-width: 560px) {
+    /* phones: no room beside the title, so the TV takes the top-right corner and the title
+       (last resort) shrinks a little to share the row with it */
+    .banner.has-tv, .catalog:has(.roamer.parked) .banner.has-tv { padding-right: 92px; }
+    .banner.has-tv h1 { font-size: 31px; }
+    .banner.has-tv h1 br { display: none; }
+    .banner.has-tv .shroom-bag { width: 44px; }
+    .tv { width: 82px; top: 10px; right: 6px; transform: rotate(3deg); }
+    .banner.has-tv > .roamer.parked { width: 36px; }
+  }
+  @media (min-width: 431px) and (max-width: 519px) {
+    .banner.has-tv .kicker { max-width: calc(100% - 120px); }   /* leaves the bag a spot beside the tagline, under the TV */
   }
 </style>
 </head>
@@ -157,7 +171,7 @@
   </div>
 
   <div class="banner has-tv">
-    <h1 class="bubble">Welcome to the family reunion</h1>
+    <h1 class="bubble">Welcome to the<br> family reunion</h1>
     <span class="kicker">Click stuff. Everything's a link. Probably.</span>
     <div class="tv" role="img" aria-label="A busted 90s TV with a cracked screen, playing a Social Distortion Bad Luck clip">
       <svg class="tv-ant" viewBox="0 0 100 60" aria-hidden="true" focusable="false">
@@ -265,5 +279,14 @@
   <div class="after-footer"></div>
 </div>
 <script src="js/site.js"></script>
+<script>
+  // narrow screens: the quest sign parks inside the header, standing in front of the TV
+  document.addEventListener("DOMContentLoaded", function () {   // runs after site.js has placed the floaters
+    var sign = document.querySelector(".roamer.parked"), banner = document.querySelector(".banner.has-tv");
+    if (!sign || !banner) return;
+    banner.appendChild(sign);
+    window.dispatchEvent(new Event("resize"));   // let the mushroom bag find its spot again
+  });
+</script>
 </body>
 </html>
