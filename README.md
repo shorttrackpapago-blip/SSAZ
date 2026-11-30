@@ -10,7 +10,7 @@ It's plain HTML, CSS, and vanilla JS, with no build step and no dependencies bey
 |---|---|
 | `index.html` | The gate: the age/narc check ("I'm in" flashes the logo full-screen for a second, then fades to the page), the big logo, the hit counter, and the Roca Roller (Kaolin's motorhome, drawn inline as SVG). Knock and it drives off to camp with a knock-creak-engine sound. |
 | `narc.html` | The dead end you get for clicking "I'm a narc". |
-| `camp.html` | The clickable campsite. This is the main navigation. |
+| `camp.html` | The clickable campsite. This is the main navigation.  The header has a cracked 90s TV (the SSAZ-TRON) looping `assets/tv/bad-luck.mp4`, muted; the mushroom bag treats it as an obstacle. |
 | `itinerary.html` | The plan (loosely). |
 | `register.html` | How to register: $130 cash or check, sealed in an envelope, by mail. Example envelope, note and check. |
 | `gear.html` | Bikes 'n' Shit. |

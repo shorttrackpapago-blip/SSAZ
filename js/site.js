@@ -562,7 +562,7 @@
         var rects = function (el) { if (!el) return []; var r = document.createRange(); r.selectNodeContents(el); return [].slice.call(r.getClientRects()); };
         var titleR = rects(banner.querySelector("h1")), kickR = rects(banner.querySelector(".kicker"));
         // things the bag must not cover: floating cutouts, the title, the tagline
-        var blockers = [].slice.call(document.querySelectorAll(".floater, .roamer")).map(function (n) { return n.getBoundingClientRect(); }).concat(titleR, kickR);
+        var blockers = [].slice.call(document.querySelectorAll(".floater, .roamer, .tv")).map(function (n) { return n.getBoundingClientRect(); }).concat(titleR, kickR);
         var free = function (x, y) {
           if (x < B.left + 6 || x + W > B.right - 6 || y < B.top + 4 || y + H > B.bottom - 4) return false;
           return !blockers.some(function (r) { return x < r.right + PAD && x + W > r.left - PAD && y < r.bottom + PAD && y + H > r.top - PAD; });

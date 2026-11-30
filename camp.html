@@ -100,19 +100,99 @@
     .chunky li:nth-child(even) a { transform: rotate(1deg); background: var(--yellow); }
     .chunky li:nth-child(even) a small { color: var(--navy); }
   }
+  /* ---------- the busted 90s TV in the header ---------- */
+  .banner.has-tv { padding-right: 290px; min-height: 236px; }
+  .tv { position: absolute; z-index: 2; right: 26px; top: 14px; width: 236px; transform: rotate(3deg); filter: drop-shadow(6px 6px 0 var(--navy)); }
+  .tv-ant { display: block; width: 46%; height: auto; margin: 0 auto -6px; overflow: visible; }
+  .tv-body {
+    position: relative; display: grid; grid-template-columns: 1fr 44px; gap: 8px; padding: 12px 10px 14px 12px;
+    background: linear-gradient(160deg, #4b4b50 0%, #2c2c30 55%, #1b1b1e 100%);
+    border: 3px solid #0d0d0f; border-radius: 16px 16px 12px 12px;
+    box-shadow: inset 2px 2px 0 rgba(255, 255, 255, .16), inset -3px -3px 0 rgba(0, 0, 0, .45);
+  }
+  .tv-body::after { content: "SSAZ-TRON"; position: absolute; left: 14px; bottom: 1px; font: 8px/1 Arial, sans-serif; letter-spacing: .25em; color: #b9b9c2; }
+  .tv-screen {
+    position: relative; aspect-ratio: 4 / 3; overflow: hidden; background: #050505;
+    border-radius: 18px / 14px; border: 4px solid #101012;
+    box-shadow: 0 0 0 3px #5a5a60, inset 0 0 18px rgba(0, 0, 0, .9);
+  }
+  .tv-screen video { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; filter: saturate(1.25) contrast(1.1); }
+  .tv-screen .scan { position: absolute; inset: 0; pointer-events: none; background: repeating-linear-gradient(0deg, rgba(0, 0, 0, .28) 0 1px, transparent 1px 3px); mix-blend-mode: multiply; }
+  .tv-screen .glass { position: absolute; inset: 0; pointer-events: none; border-radius: inherit; background: radial-gradient(120% 90% at 30% 20%, rgba(255, 255, 255, .22), transparent 45%), radial-gradient(ellipse at center, transparent 55%, rgba(0, 0, 0, .55) 100%); animation: tv-flicker 4s steps(1) infinite; }
+  .tv-screen .crack { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; }
+  .tv-panel { display: flex; flex-direction: column; align-items: center; gap: 7px; padding-top: 2px; }
+  .tv-knob { width: 26px; height: 26px; border-radius: 50%; background: radial-gradient(circle at 35% 30%, #9a9aa2, #3a3a40 70%); border: 2px solid #0d0d0f; position: relative; }
+  .tv-knob::after { content: ""; position: absolute; left: 50%; top: 2px; width: 2px; height: 9px; margin-left: -1px; background: #ddd; }
+  .tv-knob.k2 { transform: rotate(130deg); width: 20px; height: 20px; }
+  .tv-grille { width: 34px; flex: 1; min-height: 40px; border-radius: 4px; background: repeating-linear-gradient(0deg, #141416 0 2px, #3a3a40 2px 4px); }
+  .tv-led { width: 7px; height: 7px; border-radius: 50%; background: #ff3b3b; box-shadow: 0 0 6px #ff3b3b; animation: tv-flicker 2.4s steps(1) infinite; }
+  .tv-feet { display: flex; justify-content: space-between; padding: 0 22px; }
+  .tv-feet i { width: 26px; height: 7px; background: #111; border-radius: 0 0 5px 5px; }
+  /* the parked Scandinavian Jesus sign (narrow screens) moves out from behind the TV: it leans under it */
+  .catalog:has(.roamer.parked) .banner.has-tv { padding-right: 290px; min-height: 400px; }
+  .camp-tv .roamer.parked { right: 60px; top: 360px; width: 118px; }
+  @keyframes tv-flicker { 0%, 100% { opacity: 1; } 47% { opacity: .82; } 48% { opacity: 1; } 91% { opacity: .9; } }
+  @media (prefers-reduced-motion: reduce) { .tv-screen .glass, .tv-led { animation: none; } }
+  @media (max-width: 1100px) { .banner.has-tv, .catalog:has(.roamer.parked) .banner.has-tv { padding-right: 230px; } .tv { width: 190px; right: 16px; } .camp-tv .roamer.parked { top: 330px; right: 40px; } }
+  @media (max-width: 768px) {
+    .banner.has-tv { padding-right: 128px; min-height: 150px; }
+    .tv { width: 118px; right: 8px; top: 10px; }
+    .tv-body { grid-template-columns: 1fr 22px; gap: 4px; padding: 6px 5px 9px 6px; border-radius: 10px; }
+    .tv-body::after { display: none; }
+    .tv-knob { width: 15px; height: 15px; } .tv-knob.k2 { width: 12px; height: 12px; }
+    .tv-grille { width: 17px; min-height: 18px; }
+    .tv-screen { border-width: 2px; }
+    .tv-feet { padding: 0 12px; } .tv-feet i { width: 14px; height: 4px; }
+    .catalog:has(.roamer.parked) .banner.has-tv { padding-right: 128px; min-height: 250px; }
+    .camp-tv .roamer.parked { right: 22px; top: 238px; width: 78px; }
+  }
 </style>
 </head>
 <body>
-<div class="catalog">
+<div class="catalog camp-tv">
   <a class="sticker" href="index.html"><img src="assets/logo.png" alt="Singlespeed Arizona 2027 — The Sequel. Back to the door."></a>
   <div class="topbar">
     <img src="assets/gif/new.gif" width="70" height="50" alt="New!">
     <span>Feb 5–7, 2027 · Bumble Bee, AZ</span>
   </div>
 
-  <div class="banner">
+  <div class="banner has-tv">
     <h1 class="bubble">Welcome to the family reunion</h1>
     <span class="kicker">Click stuff. Everything's a link. Probably.</span>
+    <div class="tv" role="img" aria-label="A busted 90s TV with a cracked screen, playing a Social Distortion Bad Luck clip">
+      <svg class="tv-ant" viewBox="0 0 100 60" aria-hidden="true" focusable="false">
+        <path d="M50 56 L14 4 M50 56 L90 8" stroke="#c9ccd2" stroke-width="3" stroke-linecap="round"/>
+        <circle cx="14" cy="4" r="3.5" fill="#c9ccd2"/><circle cx="90" cy="8" r="3.5" fill="#c9ccd2"/>
+        <path d="M30 60 Q50 44 70 60 Z" fill="#2c2c30" stroke="#0d0d0f" stroke-width="2"/>
+      </svg>
+      <div class="tv-body">
+        <div class="tv-screen">
+          <video src="assets/tv/bad-luck.mp4" autoplay muted loop playsinline preload="auto" aria-hidden="true"></video>
+          <div class="scan"></div>
+          <svg class="crack" viewBox="0 0 400 300" preserveAspectRatio="none" aria-hidden="true" focusable="false">
+            <g fill="none" stroke-linecap="round" stroke-linejoin="round">
+              <g stroke="rgba(0,0,0,.55)" stroke-width="4" transform="translate(1.5 1.5)">
+                <path d="M292 82 L318 40 L331 26 L352 0"/><path d="M292 82 L346 74 L400 81"/><path d="M292 82 L330 118 L352 150 L388 171"/>
+                <path d="M292 82 L262 120 L248 160 L214 196 L204 236"/><path d="M292 82 L246 70 L206 54 L170 58"/><path d="M292 82 L282 40 L268 14"/>
+              </g>
+              <g stroke="rgba(255,255,255,.9)" stroke-width="2">
+                <path d="M292 82 L318 40 L331 26 L352 0"/><path d="M292 82 L346 74 L400 81"/><path d="M292 82 L330 118 L352 150 L388 171"/>
+                <path d="M292 82 L262 120 L248 160 L214 196 L204 236"/><path d="M292 82 L246 70 L206 54 L170 58"/><path d="M292 82 L282 40 L268 14"/>
+              </g>
+              <g stroke="rgba(255,255,255,.6)" stroke-width="1.2">
+                <path d="M318 40 L340 52 M330 118 L360 108 M262 120 L234 112 M248 160 L276 176 M206 54 L214 30 M346 74 L352 96"/>
+                <path d="M306 66 L320 76 L316 96 L298 104 L276 98 L270 80 L280 64 Z"/>
+                <path d="M300 74 L310 80 L306 92 L292 94 L282 86 L288 74 Z"/>
+              </g>
+            </g>
+            <circle cx="292" cy="82" r="5" fill="rgba(255,255,255,.85)"/>
+          </svg>
+          <div class="glass"></div>
+        </div>
+        <div class="tv-panel"><span class="tv-led"></span><span class="tv-knob"></span><span class="tv-knob k2"></span><span class="tv-grille"></span></div>
+      </div>
+      <div class="tv-feet"><i></i><i></i></div>
+    </div>
   </div>
 
   <div class="marquee" aria-hidden="true"><span>★ SINGLE SPEED ARIZONA 2027 — THE SEQUEL ★ FEB 5–7 ★ BUMBLE BEE RANCH ★ $130 CASH OR CHECK ★ NO KIDS ★ NO GEARS ★ NO NARCS ★ KAOLIN WILL JUMP THE FIRE ★ KARL WILL YELL ★ YOU WILL FEEL IT ON MONDAY ★</span></div>
