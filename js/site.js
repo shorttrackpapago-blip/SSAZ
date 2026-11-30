@@ -469,14 +469,60 @@
       if (r.label) el.setAttribute("data-label", r.label);
       if (r.big) el.classList.add("big");
       if (narrowCamp) { el.classList.add("parked"); el.style.removeProperty("top"); }
-      // split the page into COUNT bands top to bottom, drop one in each at a random height, sides alternating
-      var band = 80 / picks.length;
-      el.style.top = (12 + i * band + Math.random() * (band - 8)).toFixed(1) + "%";
       el.style.setProperty("--tilt", (Math.random() * 12 - 6).toFixed(1) + "deg");
-      if (narrowCamp) el.style.top = "";
+      if (!narrowCamp) el.style.visibility = "hidden";   // shown once layout() has measured it
+      el.setAttribute("data-src", r.src);
       el.innerHTML = '<img src="assets/roamers/' + r.src + '" alt="' + r.alt.replace(/"/g, "&quot;") + '">';
       host.appendChild(el);
     });
+
+    // Stack each side top to bottom with a real gap between them, using their measured heights.
+    // Starts below the header, stops above the footer. Whatever doesn't fit sits this page out
+    // (and goes back in the unseen pool so it turns up on a later page).
+    var GAP = 28, jitter = picks.map(function () { return Math.random(); }), firstLayout = true;
+    function layout() {
+      var all = [].slice.call(host.querySelectorAll(".roamer:not(.parked)"));
+      if (!all.length) return;
+      var H = host.getBoundingClientRect(), top0 = H.top;
+      var banner = host.querySelector(".banner, .gate-wrap"), foot = host.querySelector(".footer");
+      var minY = banner ? banner.getBoundingClientRect().bottom - top0 + 20 : 120;
+      var maxY = (foot ? foot.getBoundingClientRect().top : H.bottom) - top0 - 10;
+      ["left", "right"].forEach(function (side) {
+        var els = all.filter(function (el) { return el.classList.contains(side); });
+        els.forEach(function (el) { el.style.display = ""; });
+        var hs = els.map(function (el) { var r = el.getBoundingClientRect(); return r.height; });
+        // keep as many as fit: drop from the end until the stack (plus gaps) fits the column
+        var n = els.length;
+        while (n > 0 && hs.slice(0, n).reduce(function (a, b) { return a + b; }, 0) + GAP * (n - 1) > maxY - minY) n--;
+        var used = hs.slice(0, n).reduce(function (a, b) { return a + b; }, 0) + GAP * Math.max(0, n - 1);
+        var slack = Math.max(0, (maxY - minY) - used), y = minY;
+        els.forEach(function (el, i) {
+          if (i >= n) { el.style.display = "none"; return; }
+          // share the spare room out evenly between them, with a bit of wobble so it doesn't look gridded
+          var share = slack / n;
+          y += share * (0.25 + 0.5 * jitter[all.indexOf(el)] );
+          el.style.top = Math.round(y) + "px";
+          y += hs[i] + GAP + share * 0.25;
+          el.style.visibility = "";
+        });
+      });
+      if (firstLayout) {
+        firstLayout = false;
+        // anything that sat out goes back into the unseen pool
+        var benched = all.filter(function (el) { return el.style.display === "none"; }).map(function (el) { return el.getAttribute("data-src"); });
+        if (benched.length) {
+          seen = seen.filter(function (src) { return benched.indexOf(src) < 0; });
+          store.set("ssaz-roamers-seen", JSON.stringify(seen));
+        }
+      }
+    }
+    var imgs = [].slice.call(host.querySelectorAll(".roamer img"));
+    var waiting = imgs.filter(function (im) { return !im.complete; }).length;
+    var go = function () { tuck(); layout(); };
+    if (!waiting) setTimeout(go, 0);
+    imgs.forEach(function (im) { if (!im.complete) { var done = function () { if (--waiting === 0) go(); }; im.addEventListener("load", done); im.addEventListener("error", done); } });
+    window.addEventListener("load", go);
+    var rt; window.addEventListener("resize", function () { clearTimeout(rt); rt = setTimeout(layout, 150); });
     // push each one out into the page margin; when there's no margin, let it peek in from the screen edge
     function tuck() {
       var gutter = host.getBoundingClientRect().left;
