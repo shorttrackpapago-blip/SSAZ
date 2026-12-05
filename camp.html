@@ -11,7 +11,7 @@
 <title>Home</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Anton&family=Permanent+Marker&family=Reenie+Beanie&family=Titan+One&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Press+Start+2P&family=Permanent+Marker&family=Reenie+Beanie&family=Titan+One&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="css/site.css">
 <style>
   .scene-wrap { margin: 0 -6px; border: 4px solid var(--navy); background: var(--navy); }
@@ -165,6 +165,90 @@
   @media (min-width: 431px) and (max-width: 519px) {
     .banner.has-tv .kicker { max-width: calc(100% - 120px); }   /* leaves the bag a spot beside the tagline, under the TV */
   }
+  /* ---------- SSAZ, the arcade game (js/ssaz-game.js) ---------- */
+  .arcade-wrap { max-width: 520px; margin: 22px auto 26px; padding: 0 10px; }
+  .arcade {
+    position: relative; padding: 0 20px 0; border: 4px solid #000; border-radius: 20px 20px 6px 6px;
+    background: linear-gradient(90deg, #12042e 0, #3a1490 9%, #2a0b6a 50%, #3a1490 91%, #12042e 100%);
+    box-shadow: 8px 8px 0 var(--navy), inset 0 0 0 3px #5b25b8;
+  }
+  .arcade::before, .arcade::after {   /* side-art lightning */
+    content: ""; position: absolute; top: 120px; width: 10px; height: 46%; pointer-events: none;
+    background: repeating-linear-gradient(160deg, var(--yellow) 0 8px, transparent 8px 22px); opacity: .55;
+  }
+  .arcade::before { left: 5px; } .arcade::after { right: 5px; }
+  .arcade-marquee {
+    margin: 0 -20px 14px; padding: 12px 10px 10px; text-align: center; border-bottom: 4px solid #000; border-radius: 16px 16px 0 0;
+    background: radial-gradient(120% 140% at 50% 0%, #ff5fb0 0%, #cc1218 55%, #7a0610 100%);
+    box-shadow: inset 0 0 22px rgba(255, 240, 150, .45);
+  }
+  .arcade-marquee h2 {
+    margin: 0; font: clamp(34px, 9vw, 56px)/1 "Press Start 2P", monospace; color: var(--yellow); letter-spacing: .06em;
+    text-shadow: 4px 4px 0 #000, 0 0 16px #fff36a; animation: marquee-glow 2.2s ease-in-out infinite alternate;
+  }
+  .arcade-marquee small { display: block; margin-top: 8px; font: 8px/1.4 "Press Start 2P", monospace; color: #fff; letter-spacing: .08em; text-shadow: 2px 2px 0 #000; }
+  @keyframes marquee-glow { to { text-shadow: 4px 4px 0 #000, 0 0 30px #fff7a8; } }
+  .arcade-bezel { padding: 12px; background: #0b0b0d; border: 4px solid #000; border-radius: 12px; box-shadow: inset 0 0 0 3px #26262b; }
+  .arcade-screen { position: relative; overflow: hidden; background: #000; border-radius: 10px / 8px; box-shadow: 0 0 0 2px #3c3c44, 0 0 26px rgba(120, 200, 255, .22); }
+  .arcade-screen canvas { display: block; width: 100%; height: auto; image-rendering: pixelated; image-rendering: crisp-edges; touch-action: none; outline: 0; }
+  .arcade.playing .arcade-screen canvas { touch-action: none; }
+  .arcade-screen::after {
+    content: ""; position: absolute; inset: 0; pointer-events: none; border-radius: inherit;
+    background: repeating-linear-gradient(0deg, rgba(0, 0, 0, .22) 0 1px, transparent 1px 3px), radial-gradient(ellipse at center, transparent 60%, rgba(0, 0, 0, .55) 100%);
+  }
+  .ga-menu, .ga-over {
+    position: absolute; inset: 0; z-index: 2; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: clamp(6px, 2vw, 12px);
+    padding: 10px; text-align: center; background: rgba(0, 0, 0, .9); color: #fff;
+    font: clamp(6.5px, 1.9vw, 9px)/1.6 "Press Start 2P", monospace;
+  }
+  .ga-menu[hidden], .ga-over[hidden] { display: none; }
+  .ga-title { margin: 0; font: clamp(26px, 8vw, 44px)/1 "Press Start 2P", monospace; color: var(--yellow); text-shadow: 3px 3px 0 #cc1218; }
+  .ga-label { margin: 0; color: #3de8ff; }
+  .ga-row { display: flex; gap: 10px; justify-content: center; flex-wrap: wrap; }
+  .ga-menu button, .ga-over button { font: inherit; color: #fff; cursor: pointer; }
+  .ga-rider { display: flex; flex-direction: column; align-items: center; gap: 4px; padding: 6px 10px; background: #14062e; border: 2px solid #5b25b8; }
+  .ga-rider canvas { width: clamp(36px, 10vw, 48px); height: auto; image-rendering: pixelated; }
+  .ga-rider[aria-pressed="true"] { border-color: var(--yellow); box-shadow: 0 0 0 2px #000, 0 0 12px var(--yellow); }
+  .ga-colors button { width: clamp(20px, 5.5vw, 28px); height: clamp(20px, 5.5vw, 28px); padding: 0; border: 2px solid #000; box-shadow: 0 0 0 2px #444; }
+  .ga-colors button[aria-pressed="true"] { box-shadow: 0 0 0 2px #fff, 0 0 10px #fff; }
+  .ga-keys { margin: 0; color: #ddd; }
+  .ga-keys b { display: inline-block; min-width: 1.9em; padding: 1px 3px; font-family: Arial, sans-serif; font-size: 1.4em; line-height: 1; margin: 0 1px; color: #000; background: #ddd; border-bottom: 2px solid #777; font-weight: normal; }
+  .ga-start, .ga-over button {
+    padding: 8px 14px; background: #cc1218; border: 3px solid #000; box-shadow: 0 0 0 2px var(--yellow); color: var(--yellow) !important;
+    animation: ga-blink 1s steps(1) infinite;
+  }
+  .ga-start:hover, .ga-start:focus-visible, .ga-over button:hover { animation: none; background: #ff2a2a; }
+  .ga-menu button:focus-visible, .ga-over button:focus-visible { outline: 2px dashed #fff; outline-offset: 3px; }
+  @keyframes ga-blink { 50% { color: #fff !important; box-shadow: 0 0 0 2px #fff; } }
+  .ga-score { margin: 0; font-size: 1.4em; color: var(--yellow); }
+  .arcade-panel {
+    display: flex; align-items: center; justify-content: space-between; gap: 10px; margin: 14px -20px 0; padding: 14px 18px 16px;
+    background: linear-gradient(#cc1218, #8e0b10); border-top: 4px solid #000; border-radius: 0 0 2px 2px;
+  }
+  .ga-pad { display: grid; grid-template-columns: repeat(3, 44px); grid-template-rows: repeat(3, 40px); gap: 3px; }
+  .ga-pad button {
+    padding: 0; font: 16px/1 Arial, sans-serif; color: var(--yellow); background: radial-gradient(circle at 40% 35%, #333, #000 75%);
+    border: 2px solid #000; border-radius: 8px; box-shadow: 0 3px 0 #000, inset 0 1px 0 rgba(255, 255, 255, .2); cursor: pointer; touch-action: none; user-select: none; -webkit-user-select: none;
+  }
+  .ga-pad button:active { transform: translateY(2px); box-shadow: 0 1px 0 #000; }
+  .ga-pad [data-dir="up"] { grid-area: 1 / 2; } .ga-pad [data-dir="left"] { grid-area: 2 / 1; }
+  .ga-pad [data-dir="right"] { grid-area: 2 / 3; } .ga-pad [data-dir="down"] { grid-area: 3 / 2; }
+  .ga-pad .hub { grid-area: 2 / 2; border-radius: 50%; margin: 6px; background: radial-gradient(circle at 35% 30%, #ff6a6a, #990000 70%); border: 2px solid #000; }
+  .ga-deco { display: flex; flex-direction: column; align-items: center; gap: 10px; }
+  .ga-btns { display: flex; gap: 10px; }
+  .ga-btns i { width: 30px; height: 30px; border-radius: 50%; border: 3px solid #000; box-shadow: 0 3px 0 #000; }
+  .ga-btns i:nth-child(1) { background: radial-gradient(circle at 35% 30%, #fff58a, #d9b800 70%); }
+  .ga-btns i:nth-child(2) { background: radial-gradient(circle at 35% 30%, #8af0ff, #0098b8 70%); }
+  .ga-coin { display: flex; align-items: center; gap: 8px; padding: 6px 8px; background: #1b1b1e; border: 3px solid #000; font: 7px/1.3 "Press Start 2P", monospace; color: #ff9a1f; text-shadow: 0 0 6px #ff9a1f; }
+  .ga-coin::before { content: ""; width: 4px; height: 18px; background: #000; box-shadow: 0 0 0 2px #ff9a1f, 0 0 8px #ff9a1f; }
+  .arcade-base { height: 18px; margin: 0 14px; background: linear-gradient(#2a0b6a, #12042e); border: 4px solid #000; border-top: 0; border-radius: 0 0 6px 6px; }
+  @media (max-width: 420px) {
+    .arcade { padding: 0 10px; } .arcade-marquee, .arcade-panel { margin-left: -10px; margin-right: -10px; }
+    .arcade-bezel { padding: 7px; } .arcade::before, .arcade::after { display: none; }
+    .ga-pad { grid-template-columns: repeat(3, 46px); grid-template-rows: repeat(3, 42px); }
+    .ga-coin { display: none; }
+  }
+  @media (prefers-reduced-motion: reduce) { .arcade-marquee h2, .ga-start, .ga-over button { animation: none; } }
 </style>
 </head>
 <body>
@@ -250,6 +334,48 @@
     <span class="gifrow"><img src="assets/gif/wheel.gif" width="40" height="40" alt=""><img src="assets/gif/skull.gif" width="40" height="40" alt=""><img src="assets/gif/wheel.gif" width="40" height="40" alt=""></span>
   </div>
 
+  <section class="arcade-wrap" aria-labelledby="ssaz-game-title">
+    <div class="arcade" id="ssaz-game">
+      <div class="arcade-marquee"><h2 id="ssaz-game-title">SSAZ</h2><small>DRINK BEER &middot; DODGE COPS</small></div>
+      <div class="arcade-bezel">
+        <div class="arcade-screen">
+          <canvas tabindex="-1" aria-label="SSAZ game screen: a mountain biker in a maze, drinking beer cans and running from cops"></canvas>
+          <div class="ga-menu">
+            <p class="ga-title">SSAZ</p>
+            <p class="ga-label">CHOOSE YOUR RIDER</p>
+            <div class="ga-row">
+              <button type="button" class="ga-rider" data-rider="boy" aria-pressed="true"><canvas width="12" height="12" aria-hidden="true"></canvas>BOY</button>
+              <button type="button" class="ga-rider" data-rider="girl" aria-pressed="false"><canvas width="12" height="12" aria-hidden="true"></canvas>GIRL</button>
+            </div>
+            <p class="ga-label">BIKE COLOR</p>
+            <div class="ga-row ga-colors"></div>
+            <p class="ga-keys"><b>&uarr;</b><b>&darr;</b><b>&larr;</b><b>&rarr;</b> TO RIDE<br>(OR WASD, SWIPE, OR THE PAD)</p>
+            <p class="ga-keys">DRINK EVERY BEER. DODGE THE COPS.<br>EAT A MUSHROOM TO GO INVINCIBLE<br>AND BUST THEM BACK TO THE STATION.</p>
+            <button type="button" class="ga-start">PRESS START</button>
+          </div>
+          <div class="ga-over" hidden>
+            <p class="ga-title" style="color:#ff2a2a">BUSTED</p>
+            <p>GAME OVER, MAN</p>
+            <p class="ga-label">SCORE</p><p class="ga-score ga-final">00000</p>
+            <p class="ga-label">HIGH SCORE</p><p class="ga-score ga-hi">00000</p>
+            <button type="button">PLAY AGAIN</button>
+          </div>
+        </div>
+      </div>
+      <div class="arcade-panel">
+        <div class="ga-pad" aria-label="Direction pad">
+          <button type="button" data-dir="up" aria-label="Up">&#9650;</button>
+          <button type="button" data-dir="left" aria-label="Left">&#9664;</button>
+          <span class="hub" aria-hidden="true"></span>
+          <button type="button" data-dir="right" aria-label="Right">&#9654;</button>
+          <button type="button" data-dir="down" aria-label="Down">&#9660;</button>
+        </div>
+        <div class="ga-deco" aria-hidden="true"><div class="ga-btns"><i></i><i></i></div><div class="ga-coin">INSERT<br>BEER</div></div>
+      </div>
+    </div>
+    <div class="arcade-base" aria-hidden="true"></div>
+  </section>
+
   <ul class="chunky" aria-label="Campsite links">
     <li><a href="itinerary.html"><img src="assets/obj-bonfire-jump.png" alt=""><span>The plan (loosely)<small>Itinerary. Fire. Yelling.</small></span></a></li>
     <li><a href="register.html"><img src="assets/howdy-cleator.jpg" alt=""><span>Register<small>$130 cash or check, by mail. Yes, mail.</small></span></a></li>
@@ -284,6 +410,7 @@
   <div class="after-footer"></div>
 </div>
 <script src="js/site.js"></script>
+<script src="js/ssaz-game.js"></script>
 <script>
   // narrow screens: the quest sign parks inside the header, standing in front of the TV
   document.addEventListener("DOMContentLoaded", function () {   // runs after site.js has placed the floaters
