@@ -29,7 +29,6 @@ var HISTORY_PHOTOS = [
   { src: "h21.jpg", alt: "Six riders with drinks lounging on stone steps under a tree with a bike hanging in it" },
   { src: "h22.jpg", alt: "A big bearded guy in a sleeveless shirt holding a bag up so another rider can drink from it" },
   { src: "h23.jpg", alt: "Bikes strewn across a desert lot around a van, a horse trailer and a red truck, a big peak behind" },
-  { src: "h24.jpg", alt: "A crowd silhouetted around a huge bonfire at dusk, the trees lit orange" },
   { src: "h25.jpg", alt: "A crowd of riders gathering in the street, a big red mountain behind them" },
   { src: "h26.jpg", alt: "A grinning rider with her mouth open under a hot dog dangling from a rope" },
   { src: "h27.jpg", alt: "A bearded guy in an Arizona-flag cape dancing on a lit-up patio at night" },
