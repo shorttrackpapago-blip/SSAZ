@@ -83,7 +83,7 @@ Until the URL is filled in, the page shows a fake DOS error explaining that the 
 2. Open `js/gallery.js` and edit the `PHOTOS` array at the top. Each photo is one line:
 
    ```js
-   { file: "2019-bonfire.jpg", caption: "Nobody remembers this" },
+   { file: "2019-camp.jpg", caption: "Nobody remembers this" },
    ```
 3. To take a photo off the wall, delete its line.
 
@@ -102,7 +102,7 @@ Real art already in place on the campsite (camp.html):
 | File | Links to |
 |---|---|
 | `assets/camp-bg.jpg` | The campsite background: a real trail photo cropped to **2:1** (1600×800). Keep it 2:1, because the hotspots are positioned in percentages of this box. "GET OFF AT SSAZ" is painted into its bottom-right corner. |
-| `assets/obj-bonfire-jump.png` | Itinerary. Also the hero image on the itinerary page. |
+| `assets/roamers/crew-26.png` | Itinerary (the crew standing around). The itinerary hero uses `assets/history/h12.jpg`. |
 | `assets/howdy-cleator.jpg` | Register. Also used in the Management rail on the register page. |
 | `assets/obj-photoset.png` | Gallery. |
 | `assets/obj-rider.png` | Trailforks. |
@@ -114,7 +114,7 @@ Real art already in place on the campsite (camp.html):
 
 The gear page cards use the brands' own logos, supplied by the organizers, in `assets/brands/`: `oddity.png`, `mone.png`, `paul.png` and `rage-cycles.png`.
 
-If real art comes in at different proportions, adjust the hotspot positions in the `<style>` block at the top of `camp.html`. Look for `.h-bonfire`, `.h-van`, and so on. The values are `left`, `top`, and `width`, in % of the scene.
+If real art comes in at different proportions, adjust the hotspot positions in the `<style>` block at the top of `camp.html`. Look for `.h-crew`, `.h-van`, and so on. The values are `left`, `top`, and `width`, in % of the scene.
 
 `assets/logo.png` is the real logo (the rainbow pontoon-boat skeleton version with the navy outline), with the white around the shield made transparent. The page colors were sampled from it. The CSS variable names are left over from the first logo; their roles haven't changed:
 

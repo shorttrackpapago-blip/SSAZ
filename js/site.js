@@ -148,7 +148,6 @@
       "Stop hovering. It's needy.",
       "I've seen scorpions with more grit than you.",
       "Did you mail your $130? No? Typical.",
-      "The fire jump is for professionals. You're a professional at nothing.",
       "Your mom's house is on the itinerary page. She gives better directions than you do.",
       "Your mom.",
       "Why don't you just give up and e-bike?",
@@ -194,12 +193,12 @@
       "Yeah, yeah, yeah, you've got a nickname. Real original."
     ],
     index: ["Knock already. Kaolin's burning daylight.", "It's the Roca Roller. Wipe your feet."],
-    camp: ["Click the fire guy. Or don't. I'm a wrench, not a cop.", "Everything here is a link except your fitness."],
+    camp: ["Click the crew. Or don't. I'm a wrench, not a cop.", "Everything here is a link except your fitness."],
     itinerary: ["\"Loosely\" planned. Like your training.", "You read the whole schedule? Nerd. You'll still miss the start."],
     register: ["There's a reason it's called a teddy bear cholla. Go ahead, give it a nice hug.", "It looks like you're trying to pay cash by mail. In this economy?", "Write your email neatly. I've seen your handwriting."],
     gear: ["A new bike won't make you faster. It'll make you broke and slow.", "Your gear list is longer than your ride will be."],
     venue: ["Tandems are singlespeeds.", "Load the map before you lose signal. You won't.", "Bumble Bee has one road in. You'll still get lost.", "Don't look for yourself in these. We cropped you out.", "These photos are AI generated. So is your fitness."],
-    history: ["He knows what you did in 2019.", "History is written by whoever is still awake at the fire.", "Coming soon. Like you, after six beers."],
+    history: ["He knows what you did in 2019.", "History is written by whoever is still awake at camp.", "Coming soon. Like you, after six beers."],
     guestbook: ["Sign it. It's the only thing you'll finish this weekend.", "Write something nice. Or honest. Not both."],
     misc: ["I'm trying to warn you, this is just a porn site.", "Where's all the ladies' porn?", "You're on the Misc. page. Even the website doesn't know what to do with you.", "Read the doping section. Then look at your bottle. Sus."]
   };
@@ -328,7 +327,6 @@
     { src: "crew-02.png", alt: "Two guys arm in arm, one giving a thumbs up with a beer" },
     { src: "crew-03.png", alt: "A band playing on a corrugated-metal stage" },
     { src: "crew-04.png", alt: "A guy with dreads flexing both arms and yelling" },
-    { src: "crew-05.png", alt: "A crowd standing around a roaring bonfire at night" },
     { src: "crew-06.png", alt: "A rider in a green helmet squirting a bottle into their mouth" },
     { src: "crew-07.png", alt: "Three riders posing, one taking a swig" },
     { src: "crew-08.png", alt: "Three friends posing, one holding a can" },
